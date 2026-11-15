@@ -2,8 +2,8 @@ package query
 
 import (
 	"context"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 	"net/http"
 	"net/http/httptest"
 	"testing"

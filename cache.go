@@ -3,10 +3,10 @@ package apnic
 import (
 	"context"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/query"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/stats"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/query"
+	"github.com/hitechcloudvn/apnic-skills/internal/stats"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // GetDelegatedEntries returns cached delegated entries, fetching fresh data if expired.

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 // ParseIPv4Count parses an IPv4 host count value.

@@ -7,7 +7,7 @@
 
 **Architecture:** 真实 APNIC whois 对一个 IP 的响应是**多个对象用空行分隔串联**（inetnum 主对象 + irt + organisation + role + route 对象）。当前 `ParseWhoisResponse` 逐行累加所有对象的 key:value，导致：(1) 等待的 `CIDR:`/`parent:`/`created:` key 在真实响应中不存在，故 CIDR/Parent/Created 恒空；(2) 次要对象的 `country`/`org-name` 覆盖主对象值。修复数据流：原始 whois 文本 → 按空行切对象块 → 主对象（第一个含 inetnum/inet6num/aut-num/route 的块）提 Network/Country/NetName/Status/LastUpdated → 跨对象补充 route→CIDR+OriginASN、org-name→OrgName、abuse-c→AbuseContact → 返回结构化 WhoisInfo。CIDR 优先从 `route:` 字段取（真实来源），不实现 range→CIDR 计算（避免引入计算错误，无 route 对象时 CIDR 留空符合真实情况）。同步修正 testutil 样本（当前是含虚假字段的编造样本）和 cmd_whois.go 输出。
 
-**Tech Stack:** Go 1.25.0, 标准库 net(仅 type，不强制)/strings/bufio/time, 模块 `github.com/hitechcloud-vietnam/apnic-skills`, 子包 `internal/models` `internal/query` `internal/testutil` `cmd/apnic`
+**Tech Stack:** Go 1.25.0, 标准库 net(仅 type，不强制)/strings/bufio/time, 模块 `github.com/hitechcloudvn/apnic-skills`, 子包 `internal/models` `internal/query` `internal/testutil` `cmd/apnic`
 
 **Risks:**
 - Task 1 多对象切分：APNIC 响应用空行分隔对象，但注释行 `%` 也穿插在对象间。须先按空行切块，每块内部跳过 `%`/`#` 注释行。主对象识别用"块内是否含 inetnum/inet6num/aut-num/route key" → 缓解：遍历块，第一个匹配的块为主对象，后续块仅提取补充字段（route→CIDR+Origin, org-name→OrgName）

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 const sampleRExUserNetwork = `{"ip":"219.142.144.241","prefix":"219.142.128.0/18","asn":4847,"economy":"CN"}`

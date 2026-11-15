@@ -2,7 +2,7 @@
 
 The `irr` command group fetches APNIC Internet Routing Registry (IRR) database dumps. APNIC publishes gzipped RPSL (Routing Policy Specification Language) objects under `ftp.apnic.net/apnic/whois/apnic.db.<type>.gz`, one file per object class. The CLI fetches, gunzips, and parses these into structured objects; a separate `serial` subcommand returns the current IRR database serial number (`APNIC.CURRENTSERIAL`).
 
-Source: [`cmd_irr.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_irr.go).
+Source: [`cmd_irr.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_irr.go).
 
 ## Command Classification
 

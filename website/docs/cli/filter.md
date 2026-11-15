@@ -2,7 +2,7 @@
 
 The `filter` command fetches the latest delegated (or extended) stats and applies a chain of AND-combined filters in memory. It is the fastest way to narrow APNIC's full allocation list to a slice of interest — for example, all allocated IPv4 in a specific country, or every resource held by one opaque identifier.
 
-Source: [`cmd_filter.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_filter.go).
+Source: [`cmd_filter.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_filter.go).
 
 ## Filter Pipeline
 

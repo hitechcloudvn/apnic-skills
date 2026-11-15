@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchTransfers fetches the latest IP/ASN transfer records from APNIC.

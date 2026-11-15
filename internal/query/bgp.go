@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchBGPSummary fetches and parses APNIC thyme's data-summary file, a

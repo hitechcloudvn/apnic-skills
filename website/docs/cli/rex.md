@@ -2,7 +2,7 @@
 
 The `rex` command group queries the APNIC REx (Resource EXplorer) cross-RIR resource registry REST API at `https://api.rex.apnic.net`. REx aggregates delegated resources across **all five RIRs** (APNIC, ARIN, RIPE, LACNIC, AFRINIC) and attributes them to resource-holder organisations via opaque identifiers — capabilities that go beyond the per-RIR stats and RDAP endpoints elsewhere in this CLI. All endpoints return JSON and require no authentication.
 
-Source: [`cmd_rex.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_rex.go).
+Source: [`cmd_rex.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_rex.go).
 
 ## Command Map
 

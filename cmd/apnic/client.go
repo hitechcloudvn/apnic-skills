@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	apnic "github.com/hitechcloud-vietnam/apnic-skills"
+	apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // newClient builds an apnic.Client from the global CLI flags.

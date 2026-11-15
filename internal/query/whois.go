@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // QueryWhois performs a raw Whois query against the APNIC Whois server.

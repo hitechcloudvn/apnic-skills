@@ -14,7 +14,7 @@ var rootCmd = &cobra.Command{
 	Use:   "apnic",
 	Short: "APNIC data & query toolkit",
 	Long: `apnic is a command-line interface to the APNIC (Asia-Pacific Network Information Centre)
-public data services, built on the github.com/hitechcloud-vietnam/apnic-skills SDK.
+public data services, built on the github.com/hitechcloudvn/apnic-skills SDK.
 
 It provides access to:
   - Delegated / Extended / Assigned / IPv6-assigned / Legacy stats

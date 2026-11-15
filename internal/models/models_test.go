@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
 )
 
 func TestDelegatedEntry(t *testing.T) {

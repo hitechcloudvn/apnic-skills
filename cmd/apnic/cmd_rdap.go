@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	apnic "github.com/hitechcloud-vietnam/apnic-skills"
+	apnic "github.com/hitechcloudvn/apnic-skills"
 	"github.com/spf13/cobra"
 )
 

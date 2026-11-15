@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/query"
+	"github.com/hitechcloudvn/apnic-skills/internal/query"
 )
 
 func init() {

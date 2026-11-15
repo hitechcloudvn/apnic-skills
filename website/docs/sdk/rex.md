@@ -93,7 +93,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -124,7 +124,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -161,7 +161,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -196,7 +196,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -249,7 +249,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -275,7 +275,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {

@@ -11,8 +11,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // fetchJSON performs an HTTP GET and decodes a JSON response into out. It is the

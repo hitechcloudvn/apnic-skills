@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/stats"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/stats"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchHistoricalDelegated fetches delegated stats for a specific date.

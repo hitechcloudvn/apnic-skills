@@ -54,7 +54,7 @@ graph TB
 ## Installation
 
 ```bash
-go get github.com/hitechcloud-vietnam/apnic-skills
+go get github.com/hitechcloudvn/apnic-skills
 ```
 
 ## Quick Start
@@ -67,7 +67,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {

@@ -2,7 +2,7 @@
 
 The `history` command fetches historical APNIC stats snapshots, either for a specific date (`--date`) or for the latest file published in a given year (`--year`). A companion `years` command lists the years for which historical stats are available. Together they cover point-in-time and "latest-of-year" retrieval across the four historical data files.
 
-Source: [`cmd_history.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_history.go).
+Source: [`cmd_history.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_history.go).
 
 ## Historical Data Retrieval
 

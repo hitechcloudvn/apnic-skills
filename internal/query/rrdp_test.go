@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 const sampleRRDPNotification = `<notification xmlns="http://www.ripe.net/rpki/rrdp" version="1" session_id="8dad0cc8-0bc8-4021-88ed-e75e295df946" serial="65148">

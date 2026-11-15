@@ -94,7 +94,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // OrgHolding is one organization's resources in one RIR.

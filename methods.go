@@ -3,10 +3,10 @@ package apnic
 import (
 	"context"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/history"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/query"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/stats"
+	"github.com/hitechcloudvn/apnic-skills/internal/history"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/query"
+	"github.com/hitechcloudvn/apnic-skills/internal/stats"
 )
 
 // This file adds the higher-level query/stats/history methods to the root

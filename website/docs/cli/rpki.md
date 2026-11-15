@@ -2,7 +2,7 @@
 
 The `rpki` command group fetches APNIC's RPKI (Resource Public Key Infrastructure) repository data via the RRDP (RPKI Repository Delta Protocol, [RFC 8182](https://www.rfc-editor.org/rfc/rfc8182)) endpoint at `https://rrdp.apnic.net`. RRDP exposes a `notification.xml` that points at the current full snapshot and a chain of incremental deltas; the CLI can fetch the notification metadata or stream and summarise a snapshot.
 
-Source: [`cmd_rpki.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_rpki.go).
+Source: [`cmd_rpki.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_rpki.go).
 
 ## RRDP Synchronisation Flow
 

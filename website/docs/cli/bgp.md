@@ -2,7 +2,7 @@
 
 The `bgp` command group fetches APNIC thyme ([`thyme.apnic.net`](https://thyme.apnic.net)) BGP routing-table analysis. Thyme publishes a periodic snapshot of the Internet BGP table: two raw files under `/current/` (`data-summary` and `data-raw-table`), plus a set of derived per-source analyses available for the `current`, `au`, and `hk` collectors.
 
-Source: [`cmd_bgp.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_bgp.go).
+Source: [`cmd_bgp.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_bgp.go).
 
 ## The `--bgp-source` flag
 

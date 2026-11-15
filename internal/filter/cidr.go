@@ -3,7 +3,7 @@ package filter
 import (
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 // FilterEntries filters delegated entries by country and resource type.

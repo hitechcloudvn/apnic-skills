@@ -110,7 +110,7 @@ import (
     "net"
     "strings"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // IPReport is the merged picture of one IP.

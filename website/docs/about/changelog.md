@@ -85,5 +85,5 @@ gantt
 ## Link references
 
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
-[v0.0.1]: https://github.com/hitechcloud-vietnam/apnic-skills/releases/tag/v0.0.1
-[Unreleased]: https://github.com/hitechcloud-vietnam/apnic-skills/compare/v0.0.1...HEAD
+[v0.0.1]: https://github.com/hitechcloudvn/apnic-skills/releases/tag/v0.0.1
+[Unreleased]: https://github.com/hitechcloudvn/apnic-skills/compare/v0.0.1...HEAD

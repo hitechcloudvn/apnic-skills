@@ -92,7 +92,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // VerifyAll runs end-to-end MD5 verification across every stats file type.

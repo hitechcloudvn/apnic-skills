@@ -7,7 +7,7 @@
 
 **Architecture:** 当前覆盖率缺口分布在三个独立子包，互无依赖：`internal/transport`（7 个函数：3 个 0% 的纯 URL 构建器 + CacheGet/CacheSet 非 nil 路径 + FetchTextStr io.Copy 失败 + singleStream gzip init 失败 + DoHTTPRequest NewRequestWithContext 错误）、`internal/stats`（1 个函数：FetchIPv6AssignedEntries 的 err 分支）、`internal/testutil`（4 个函数：MockWhoisServer/DialWithWriteError/DialWithReadError 的失败分支 + AllStatsHandler 的 default 分支）。每个测试复用现有 testutil 辅助（ErrorRoundTripper 触发读错误、DialErrRoundTripper 触发请求错误、AllStatsHandler 自身、httptest 构造 500 服务器注入 fetch 错误），不新增任何生产代码，只新增测试代码。
 
-**Tech Stack:** Go 1.25.0, 标准库 testing + net/http/httptest, 模块 `github.com/hitechcloud-vietnam/apnic-skills`, 子包 `internal/transport` `internal/stats` `internal/testutil`
+**Tech Stack:** Go 1.25.0, 标准库 testing + net/http/httptest, 模块 `github.com/hitechcloudvn/apnic-skills`, 子包 `internal/transport` `internal/stats` `internal/testutil`
 
 **Risks:**
 - Task 1 的 `singleStream` gzip-init-failed 分支需要 server 对 `.gz` URL 返回 200 状态码但非 gzip 主体，并确认走 singleStream 而非 chunked 路径 → 缓解：返回小 body（<512KB）触发 `downloadChunked` 的 `total < minSize` 回退到 singleStream，且 `WithMaxConcurrentDownloads(1)` 双保险

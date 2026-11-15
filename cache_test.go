@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // These tests cover the root-package caching layer (Get* methods in cache.go),

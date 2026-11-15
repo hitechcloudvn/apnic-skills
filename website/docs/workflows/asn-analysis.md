@@ -116,7 +116,7 @@ import (
     "log"
     "strings"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // ASNReport summarizes one ASN's routing and registration state.

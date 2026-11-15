@@ -8,7 +8,7 @@
 ## Install the SDK
 
 ```bash
-go get github.com/hitechcloud-vietnam/apnic-skills
+go get github.com/hitechcloudvn/apnic-skills
 ```
 
 ## Install the CLI
@@ -16,7 +16,7 @@ go get github.com/hitechcloud-vietnam/apnic-skills
 Build the `apnic` CLI from source:
 
 ```bash
-git clone https://github.com/hitechcloud-vietnam/apnic-skills.git
+git clone https://github.com/hitechcloudvn/apnic-skills.git
 cd apnic-skills
 go build -o bin/apnic ./cmd/apnic
 ```
@@ -64,7 +64,7 @@ package main
 
 import (
     "fmt"
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -79,7 +79,7 @@ go run main.go
 
 ## Troubleshooting
 
-### `module github.com/hitechcloud-vietnam/apnic-skills: not found`
+### `module github.com/hitechcloudvn/apnic-skills: not found`
 
 Ensure your Go environment can reach GitHub. For private networks, configure `GOPROXY`:
 

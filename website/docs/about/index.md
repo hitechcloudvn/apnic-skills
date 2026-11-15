@@ -13,11 +13,11 @@ Background information about the `apnic-skills` project: how it has evolved, the
 | | |
 |---|---|
 | **Language** | Go 1.25 |
-| **Module** | `github.com/hitechcloud-vietnam/apnic-skills` |
+| **Module** | `github.com/hitechcloudvn/apnic-skills` |
 | **License** | MIT |
 | **Test coverage** | 100% (SDK statement coverage; CLI named functions 100%) |
-| **Repository** | [hitechcloud-vietnam/apnic-skills](https://github.com/hitechcloud-vietnam/apnic-skills) |
-| **Documentation** | [hitechcloud-vietnam.github.io/apnic-skills](https://hitechcloud-vietnam.github.io/apnic-skills/) |
+| **Repository** | [hitechcloudvn/apnic-skills](https://github.com/hitechcloudvn/apnic-skills) |
+| **Documentation** | [hitechcloudvn.github.io/apnic-skills](https://hitechcloudvn.github.io/apnic-skills/) |
 
 ## Release Timeline
 

@@ -2,10 +2,10 @@
 
 > A comprehensive Go SDK for APNIC (Asia-Pacific Network Information Centre) public data services, providing full coverage of all APNIC data endpoints and query capabilities.
 
-[![Go Reference](https://img.shields.io/badge/go-reference-00ADD8?logo=go)](https://pkg.go.dev/github.com/hitechcloud-vietnam/apnic-skills)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/LICENSE)
-[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/hitechcloud-vietnam/apnic-skills)
-[![Go Report Card](https://goreportcard.com/badge/github.com/hitechcloud-vietnam/apnic-skills)](https://goreportcard.com/report/github.com/hitechcloud-vietnam/apnic-skills)
+[![Go Reference](https://img.shields.io/badge/go-reference-00ADD8?logo=go)](https://pkg.go.dev/github.com/hitechcloudvn/apnic-skills)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hitechcloudvn/apnic-skills/blob/main/LICENSE)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/hitechcloudvn/apnic-skills)
+[![Go Report Card](https://goreportcard.com/badge/github.com/hitechcloudvn/apnic-skills)](https://goreportcard.com/report/github.com/hitechcloudvn/apnic-skills)
 
 ## Overview
 
@@ -123,7 +123,7 @@ graph LR
 
 ```bash
 # Install
-go get github.com/hitechcloud-vietnam/apnic-skills
+go get github.com/hitechcloudvn/apnic-skills
 ```
 
 ```go
@@ -134,7 +134,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {
@@ -216,4 +216,4 @@ sequenceDiagram
 
 ## License
 
-MIT — see [LICENSE](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/LICENSE).
+MIT — see [LICENSE](https://github.com/hitechcloudvn/apnic-skills/blob/main/LICENSE).

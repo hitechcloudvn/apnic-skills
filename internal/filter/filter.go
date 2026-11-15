@@ -3,7 +3,7 @@ package filter
 import (
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 // EntryFilter provides a chainable filter API for DelegatedEntry slices.

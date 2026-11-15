@@ -1,6 +1,6 @@
 # License
 
-The `apnic-skills` project is distributed under the **MIT License**, one of the most permissive open-source licenses available. The full text is reproduced below from the [`LICENSE`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/LICENSE) file at the root of the repository.
+The `apnic-skills` project is distributed under the **MIT License**, one of the most permissive open-source licenses available. The full text is reproduced below from the [`LICENSE`](https://github.com/hitechcloudvn/apnic-skills/blob/main/LICENSE) file at the root of the repository.
 
 ## What the MIT License lets you do
 

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
 )
 
 // This file is a smoke-test layer for the root *Client wrapper methods in

@@ -2,7 +2,7 @@
 
 The transfer family fetches APNIC IP/ASN transfer and resource-change records. Three top-level commands cover three different datasets: `transfers` (the daily JSON transfer snapshot, optionally by year), `transfers-all` (the cumulative historical pipe-delimited log since 2010), and `changes` (per-resource change events as JSON Lines).
 
-Source: [`cmd_transfers_changes.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_transfers_changes.go).
+Source: [`cmd_transfers_changes.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_transfers_changes.go).
 
 ## Command and Dataset Map
 

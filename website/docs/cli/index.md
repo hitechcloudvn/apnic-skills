@@ -2,7 +2,7 @@
 
 The `apnic` command-line interface is a [cobra](https://github.com/spf13/cobra)-based program that exposes every capability of the `apnic-skills` SDK. It is the primary way to query APNIC public data services from a terminal or shell script: delegated stats, RDAP lookups, whois, BGP table analysis, IRR dumps, RPKI repository, cross-RIR REx data, transfers, telemetry, and verification.
 
-The binary is built from [`cmd/apnic/main.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/main.go) and the per-domain `cmd_*.go` files alongside it. Run `apnic <command> --help` at any time for an authoritative list of flags.
+The binary is built from [`cmd/apnic/main.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/main.go) and the per-domain `cmd_*.go` files alongside it. Run `apnic <command> --help` at any time for an authoritative list of flags.
 
 ## Command Hierarchy
 
@@ -30,7 +30,7 @@ graph LR
 
 ## Global Flags
 
-These persistent flags are inherited by **every** subcommand. They configure the underlying SDK `Client` (see [`internal/transport/client.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/internal/transport/client.go)).
+These persistent flags are inherited by **every** subcommand. They configure the underlying SDK `Client` (see [`internal/transport/client.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/internal/transport/client.go)).
 
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
@@ -70,7 +70,7 @@ apnic --rate-limit 1 --jitter 500ms-1500ms irr inetnum
 
 ### Chunked download flags
 
-APNIC FTP throttles large files per connection, so the SDK downloads them with parallel HTTP `Range` requests. `--max-concurrent-downloads` controls the parallelism (not the number of chunks), and `--chunk-size` sets the target chunk size for large files (default splits the file evenly). See the [chunk-size-adaptive memory note](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/website/docs/architecture/) for details.
+APNIC FTP throttles large files per connection, so the SDK downloads them with parallel HTTP `Range` requests. `--max-concurrent-downloads` controls the parallelism (not the number of chunks), and `--chunk-size` sets the target chunk size for large files (default splits the file evenly). See the [chunk-size-adaptive memory note](https://github.com/hitechcloudvn/apnic-skills/blob/main/website/docs/architecture/) for details.
 
 ```bash
 apnic --max-concurrent-downloads 8 --chunk-size 2MB irr route

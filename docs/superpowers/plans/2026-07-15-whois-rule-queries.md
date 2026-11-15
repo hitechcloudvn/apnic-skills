@@ -7,7 +7,7 @@
 
 **Architecture:** 数据流：用户 `apnic whois rules <ip> --scope all-less` → CLI 把 scope 映射成 whois flag（`-L`）→ 复用 `QueryWhoisWithFlags(ctx, ip, "-L")`（已存在，`internal/query/whois.go:47`）拿到原始多对象文本 → 新增 `ParseWhoisResponseList(response) []WhoisInfo` 按空行切 N 个 RPSL 块、对每个主对象块（inetnum/inet6num/aut-num/route）各产出一个 WhoisInfo（复用现有 `splitWhoisBlocks`/`parseWhoisBlock`/`appendCIDR`）→ CLI 输出 JSON 数组或人类可读多块。`-b` abuse-mailbox 查询走 `QueryWhoisWithFlags(ctx, ip, "-b")` → 新增 `AbuseMailbox` 字段从 `abuse-mailbox:` key 提取。**向后兼容**：保留 `ParseWhoisResponse`（内部调 `ParseWhoisResponseList` 取 `[0]`），不改其签名，现有 `whois ip`/`whois asn` 行为不变。**为什么这样做**：APNIC whois 的规则查询 flag 是真实存在的能力（经探活确认 `-L 1.1.1.1` 返回 0.0.0.0-255.255.255.255 等多个 inetnum + 多个 route，`-b` 返回 `abuse-mailbox:`），当前封装只用了默认精确查询一个维度，浪费了服务端能力；复用已有 `QueryWhoisWithFlags` 避免重写传输层。
 
-**Tech Stack:** Go 1.25.0, 标准库 `strings`/`time`/`strconv`/`fmt`, cobra v1.10.2, 模块 `github.com/hitechcloud-vietnam/apnic-skills`, 子包 `internal/models` `internal/query` `internal/testutil` `internal/transport` + CLI `cmd/apnic`
+**Tech Stack:** Go 1.25.0, 标准库 `strings`/`time`/`strconv`/`fmt`, cobra v1.10.2, 模块 `github.com/hitechcloudvn/apnic-skills`, 子包 `internal/models` `internal/query` `internal/testutil` `internal/transport` + CLI `cmd/apnic`
 
 **Risks:**
 - Task 1 `ParseWhoisResponseList` 改动解析内部结构 → 缓解：保留 `ParseWhoisResponse` 调 `ParseWhoisResponseList(response)[0]`（空则零值），现有 19 个 query 测试 + 6 个 CLI 测试须全绿才算兼容
@@ -331,7 +331,7 @@ var whoisRulesCmd = &cobra.Command{
 }
 ```
 
-注意：`whoisRulesCmd` 引用了 `query` 包，须在 `cmd_whois.go` 顶部 import 块新增 `"github.com/hitechcloud-vietnam/apnic-skills/internal/query"`（若已有则不重复）。
+注意：`whoisRulesCmd` 引用了 `query` 包，须在 `cmd_whois.go` 顶部 import 块新增 `"github.com/hitechcloudvn/apnic-skills/internal/query"`（若已有则不重复）。
 
 - [ ] **Step 4: 统一 init 注册 — whois rules 子命令 + --scope flag + raw --flags 全部挂载**
 文件: `cmd/apnic/cmd_whois.go:12-18`（替换现有 init 函数为下面这个唯一 init；同时移除 Step 1 里 whoisRawCmd 末尾的那个 init，把 --flags 注册合并到这里）

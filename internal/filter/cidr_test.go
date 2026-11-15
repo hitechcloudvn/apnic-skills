@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 func TestFilterEntries(t *testing.T) {

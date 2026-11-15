@@ -2,7 +2,7 @@
 
 This guide walks you through your first APNIC queries with both the `apnic` CLI and the Go SDK. By the end you will have performed an RDAP IP lookup, filtered delegated stats, queried Whois, resolved reverse DNS, and pulled thyme BGP summary metrics.
 
-> Prerequisite: complete [Installation](installation.md) first. The examples below assume the `apnic` binary is on your `PATH` and the SDK is importable as `github.com/hitechcloud-vietnam/apnic-skills`.
+> Prerequisite: complete [Installation](installation.md) first. The examples below assume the `apnic` binary is on your `PATH` and the SDK is importable as `github.com/hitechcloudvn/apnic-skills`.
 
 ## End-to-end Request Flow
 
@@ -85,7 +85,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {

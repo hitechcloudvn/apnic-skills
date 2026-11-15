@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/testutil"
+	"github.com/hitechcloudvn/apnic-skills/internal/testutil"
 )
 
 // init disables request jitter for the whole test binary so the suite runs fast.

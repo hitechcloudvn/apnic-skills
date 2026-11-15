@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/filter"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/history"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/filter"
+	"github.com/hitechcloudvn/apnic-skills/internal/history"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // Client is the APNIC SDK client. It embeds *transport.Client, inheriting all

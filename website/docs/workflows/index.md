@@ -123,7 +123,7 @@ go build -o bin/apnic ./cmd/apnic
 For the Go examples:
 
 ```bash
-go get github.com/hitechcloud-vietnam/apnic-skills
+go get github.com/hitechcloudvn/apnic-skills
 ```
 
 All Go examples assume this preamble unless noted:
@@ -135,7 +135,7 @@ import (
     "context"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {

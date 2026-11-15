@@ -2,7 +2,7 @@
 
 The `rdap` command group queries the APNIC RDAP (Registration Data Access Protocol, [RFC 7480–7483](https://www.rfc-editor.org/rfc/rfc7480)) service at `https://rdap.apnic.net` for structured registration data. Unlike whois text, RDAP returns JSON with a stable schema, including the `history_version_0` extension that enables point-in-time queries.
 
-Source: [`cmd_rdap.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_rdap.go).
+Source: [`cmd_rdap.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_rdap.go).
 
 ## Query Type Selection
 

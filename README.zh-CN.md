@@ -56,7 +56,7 @@ graph TB
 ## 安装
 
 ```bash
-go get github.com/hitechcloud-vietnam/apnic-skills
+go get github.com/hitechcloudvn/apnic-skills
 ```
 
 ## 快速开始
@@ -69,7 +69,7 @@ import (
     "fmt"
     "log"
 
-    apnic "github.com/hitechcloud-vietnam/apnic-skills"
+    apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 func main() {

@@ -1,4 +1,4 @@
-module github.com/hitechcloud-vietnam/apnic-skills
+module github.com/hitechcloudvn/apnic-skills
 
 go 1.25.0
 

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	apnic "github.com/hitechcloud-vietnam/apnic-skills"
+	apnic "github.com/hitechcloudvn/apnic-skills"
 )
 
 // init disables request jitter for the whole CLI test binary so it runs fast.

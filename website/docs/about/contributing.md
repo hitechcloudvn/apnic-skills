@@ -8,14 +8,14 @@ Thanks for your interest in improving `apnic-skills`. This page describes how to
 
 - **Go 1.25** or newer.
 - **Git**, with a configured GitHub account.
-- A fork of [hitechcloud-vietnam/apnic-skills](https://github.com/hitechcloud-vietnam/apnic-skills) under your own account.
+- A fork of [hitechcloudvn/apnic-skills](https://github.com/hitechcloudvn/apnic-skills) under your own account.
 
 ### Get the source
 
 ```bash
 git clone https://github.com/<your-username>/apnic-skills.git
 cd apnic-skills
-git remote add upstream https://github.com/hitechcloud-vietnam/apnic-skills.git
+git remote add upstream https://github.com/hitechcloudvn/apnic-skills.git
 git fetch upstream
 ```
 
@@ -66,7 +66,7 @@ Keep the summary line under 72 characters where possible. Reference the issue or
 ## Testing requirements
 
 - **100% statement coverage is required for the SDK.** Run `go tool cover -func` before opening a PR; any uncovered line must be reached by a test or removed.
-- **CLI named functions must also stay at 100% coverage.** Prefer named functions over closures for any new CLI glue code — this is the convention that keeps the command paths measurable (see the [DNS lookupAddr note](https://github.com/hitechcloud-vietnam/apnic-skills) in the project memory).
+- **CLI named functions must also stay at 100% coverage.** Prefer named functions over closures for any new CLI glue code — this is the convention that keeps the command paths measurable (see the [DNS lookupAddr note](https://github.com/hitechcloudvn/apnic-skills) in the project memory).
 - **Chunked-download tests** must cancel per-chunk contexts *after* the body has been fully read; cancelling earlier surfaces `context canceled` from `io.ReadAll`. If you touch the downloader, keep this ordering.
 - Every PR should include at least one test that would fail without the change it ships.
 
@@ -88,7 +88,7 @@ The diagram below traces a change from fork to merge.
 
 ```mermaid
 flowchart TD
-    Start([Contributor has an idea]) --> Fork[Fork hitechcloud-vietnam/apnic-skills]
+    Start([Contributor has an idea]) --> Fork[Fork hitechcloudvn/apnic-skills]
     Fork --> Branch[Create feature branch<br/>from upstream/main]
     Branch --> Code[Write code + tests]
     Code --> LocalTest[Run go build & go test]
@@ -117,5 +117,5 @@ Be respectful and constructive in issues and reviews. Personal attacks, harassme
 
 ## Need help?
 
-- Open a [GitHub issue](https://github.com/hitechcloud-vietnam/apnic-skills/issues) for bugs or feature requests.
+- Open a [GitHub issue](https://github.com/hitechcloudvn/apnic-skills/issues) for bugs or feature requests.
 - For security-sensitive reports, prefer a private vulnerability disclosure over a public issue.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 删除远程仓库 hitechcloud-vietnam/go-cnnic（go-cnnic → apnic-skills 收尾的最后一步）
+# 删除远程仓库 hitechcloudvn/go-cnnic（go-cnnic → apnic-skills 收尾的最后一步）
 #
 # 用法（任选其一）：
 #   1) 用 PAT（推荐，本机直连 api.github.com 通）：
@@ -13,7 +13,7 @@
 # 脚本会：先确认仓库存在、确认权限含 admin、再执行删除、最后验证 404。
 set -euo pipefail
 
-REPO="hitechcloud-vietnam/go-cnnic"
+REPO="hitechcloudvn/go-cnnic"
 
 # 若给了 GH_TOKEN，用它登录 gh（覆盖现有 token），走 api.github.com
 if [ -n "${GH_TOKEN:-}" ]; then

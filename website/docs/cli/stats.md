@@ -2,7 +2,7 @@
 
 The stats family fetches the RIR statistics exchange format files that APNIC publishes under [`ftp.apnic.net/apnic/stats/apnic/`](https://ftp.apnic.net/apnic/stats/apnic/). These files enumerate every IP and ASN allocation/assignment recorded by APNIC and are the canonical source of truth for "who holds what" in the APNIC region.
 
-All commands in this group live in [`cmd_stats.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_stats.go). The `years` command lives in [`cmd_history.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_history.go).
+All commands in this group live in [`cmd_stats.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_stats.go). The `years` command lives in [`cmd_history.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_history.go).
 
 ## Command Classification
 

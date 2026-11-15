@@ -3,19 +3,19 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: `superpowers:subagent-driven-development`
 > Steps use checkbox (`- [ ]`) syntax.
 
-**Goal:** 将根目录下 27 个 `package apnic` 的 `.go` 文件（+ 28 个测试）从平铺结构重组进按职责划分的子目录，同时保证 `cmd/apnic` 的 import 路径 `github.com/hitechcloud-vietnam/apnic-skills` 与所有 `apnic.Xxx` 引用完全不变、所有现有测试持续通过、website/docs 文件名引用同步修正。
+**Goal:** 将根目录下 27 个 `package apnic` 的 `.go` 文件（+ 28 个测试）从平铺结构重组进按职责划分的子目录，同时保证 `cmd/apnic` 的 import 路径 `github.com/hitechcloudvn/apnic-skills` 与所有 `apnic.Xxx` 引用完全不变、所有现有测试持续通过、website/docs 文件名引用同步修正。
 
 **Architecture:** Go 的目录 = package 边界（与 TS/JS 不同，同一 package 不能跨目录）。因此本重组采用「分层子包 + 根 re-export」方案：
 
-- **数据流向**：`cmd/apnic` → `import apnic "github.com/hitechcloud-vietnam/apnic-skills"`（根包，路径不变）→ 根包通过 type alias / 函数 re-export 暴露子包符号 → 子包按职责分层。
+- **数据流向**：`cmd/apnic` → `import apnic "github.com/hitechcloudvn/apnic-skills"`（根包，路径不变）→ 根包通过 type alias / 函数 re-export 暴露子包符号 → 子包按职责分层。
 - **关键组件**：根目录保留 `client.go`（`Client` 定义，含所有子包字段）+ `doc.go`（包文档）+ `reexport.go`（把子包的导出类型/函数/错误以 alias 形式重新导出到根 `package apnic`，使 CLI 的 `apnic.Client`、`apnic.NewClient`、`apnic.WithChunkSize`、`apnic.NewFilter` 等全部沿用旧路径）。子目录划分：`internal/stats/`（delegated/extended/assigned/ipv6/legacy 解析器）、`internal/query/`（rdap/rex/whois/irr/rrdp/bgp/telemetry/transfers/changes 查询）、`internal/filter/`（cidr/filter 链式过滤）、`internal/history/`（历史快照）、`internal/transport/`（client 核心 + downloader + stealth + cache + dns + errors + utils + verify）、`internal/models/`（所有 struct 类型定义）。
 - **为什么这样做**：用 `internal/` 确保子包不被外部项目导入（API 收敛）；根包 re-export 保证 `cmd/apnic` 零改动、用户 SDK 调用零改动；未导出符号（`parseDelegatedFull`、`doHTTPRequest`、`fetchTextStr`、`cacheKeyIRR`、`defaultLookupAddr` 等）随其归属文件移入子包后，因同子包内仍可互访，仅需把跨子包调用的小写符号提升为导出（加 `Internal` 后缀或移入 transport 子包共享），改动可控。
 
-**Tech Stack:** Go 1.25.0, module `github.com/hitechcloud-vietnam/apnic-skills`, cobra v1.10.2 CLI, 标准库 `net/http`/`compress/gzip`/`encoding/xml`/`encoding/json`, go test + `go:build e2e` 标签
+**Tech Stack:** Go 1.25.0, module `github.com/hitechcloudvn/apnic-skills`, cobra v1.10.2 CLI, 标准库 `net/http`/`compress/gzip`/`encoding/xml`/`encoding/json`, go test + `go:build e2e` 标签
 
 **Risks:**
 - **跨子包未导出符号耦合**：`doHTTPRequest`(stealth)、`fetchTextStr`(downloader)、`parseDelegatedFullFromString`(fetcher) 等被多个文件调用 → 缓解：Task 2 在移动前先识别所有跨文件未导出符号，凡被「将落入不同子包」的文件调用者，提升为导出（`DoHTTPRequest`、`FetchTextStr`、`ParseDelegatedFullFromString`），并在根 re-export 中暴露；同子包内调用的保持小写。
-- **CLI import 路径漂移**：`cmd/apnic` 用 `apnic "github.com/hitechcloud-vietnam/apnic-skills"` 引用了约 20 个导出符号 → 缓解：Task 3 根 `reexport.go` 必须覆盖 CLI 实际用到的每一个符号，Task 5 全量 `go build ./cmd/apnic` 验证。
+- **CLI import 路径漂移**：`cmd/apnic` 用 `apnic "github.com/hitechcloudvn/apnic-skills"` 引用了约 20 个导出符号 → 缓解：Task 3 根 `reexport.go` 必须覆盖 CLI 实际用到的每一个符号，Task 5 全量 `go build ./cmd/apnic` 验证。
 - **测试文件移动后编译断裂**：`_test.go` 访问未导出符号 → 缓解：每个 `_test.go` 必须与其被测文件移入同一子包；`test_helpers_test.go` 被多文件复用 → 移入 `internal/transport/` 并按需拆分。
 - **website/docs 文件名引用失效**：约 70 处 `xxx.go` 引用 → 缓解：Task 4 用 `grep -rl` 逐一替换为新路径，文件名本身不变所以多数引用只需补全目录前缀。
 - **`apnic` 二进制 / coverage 产物**：已 gitignore，无需处理。
@@ -32,7 +32,7 @@
 - [x] **Step 1: 记录当前测试基线 — 确认重组前全绿，作为回归对照**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go vet ./... && go test ./... -count=1 2>&1 | tee /tmp/apnic-baseline.txt
 ```
 
@@ -44,7 +44,7 @@ Expected:
 - [x] **Step 2: 生成跨文件未导出符号清单 — 识别哪些小写符号被不同文件调用，决定移动后是否需提升为导出**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 # 对每个未导出顶层符号，找出定义文件与所有调用文件
 for sym in doHTTPRequest fetchTextStr fetchReader fetchChunkRaw downloadChunked singleStream parseDelegatedFull parseDelegatedFullFromString parseExtendedFull parseExtendedFullFromString parseAssignedFull parseLegacyFull parseIPv6AssignedFull parseDelegatedData parseTransfersAll parseTransfersData parseChangesData parseRRDPNotification parseRPKISnapshot parseBGPSummary parseBGPRawTable parseBGPBadPrefixes parseBGPPerPrefixLength parseBGPUsedAutnums parseBGPSparPrefixes parseBGPSinglePfx parseIRRDatabase parseMD5Checksum parseWhoisDate parseWhoisResponse parseIPv4Count parseIPv6Prefix parseASNValue parseASNCount parseStatsHeader parseSummaryLine parseOpaqueID isSummaryLine isHeaderLine isMD5Hex isIRRObjectType isRExAPIError isDeadlineError statsFileName buildStatsURL buildStatsMD5URL buildStatsASCURL buildTransfersAllURL buildTransfersAllSidecarURL buildTelemetryURL buildTelemetrySidecarURL buildIRRDBURL buildIRRCurrentSerialURL buildThymeURL buildRExURL cacheKeyIRR newCache newRateLimiter defaultLookupAddr bytesJoin localName attrLocal effectiveConcurrency planChunks probeRange; do
   def=$(grep -lE "func ${sym}\b|func.*\b${sym}\b|type ${sym}\b" *.go 2>/dev/null | grep -v _test.go | head -1)
@@ -61,7 +61,7 @@ Expected:
 - [x] **Step 3: 记录 cmd/apnic 实际引用的根包导出符号全集 — reexport.go 必须覆盖这些符号**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 grep -rhoE "apnic\.[A-Z][A-Za-z0-9]+" cmd/apnic/*.go | sort -u | tee docs/superpowers/plans/.baseline-cli-symbols.txt
 ```
 
@@ -99,7 +99,7 @@ git commit -m "chore(refactor): record pre-restructure baseline (tests + unexpor
 - [x] **Step 1: 创建六个子目录骨架 — 建立分包物理结构**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 mkdir -p internal/models internal/transport internal/stats internal/query internal/filter internal/history
 ```
 
@@ -110,7 +110,7 @@ Expected:
 - [x] **Step 2: git mv models 层文件 — 类型定义独立成包，成对移动测试**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 git mv models.go internal/models/models.go
 git mv models_test.go internal/models/models_test.go
 # 子目录文件改 package 名
@@ -124,7 +124,7 @@ Expected:
 - [x] **Step 3: git mv transport 层文件 — Client 核心与传输基础设施成包**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 for f in client.go downloader.go stealth.go cache.go dns.go errors.go utils.go verify.go \
          client_test.go downloader_test.go stealth_test.go cache_test.go dns_test.go \
          errors_test.go utils_test.go verify_test.go fetchText_test.go downloader_e2e_test.go \
@@ -141,7 +141,7 @@ Expected:
 - [x] **Step 4: git mv stats 层文件 — delegated stats 五变体成包**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 for f in fetcher.go extended.go assigned.go ipv6_assigned.go legacy.go \
          fetcher_test.go extended_test.go assigned_test.go ipv6_assigned_test.go legacy_test.go; do
   git mv "$f" "internal/stats/$f"
@@ -156,7 +156,7 @@ Expected:
 - [x] **Step 5: git mv query 层文件 — 九类查询服务成包**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 for f in rdap.go rex.go whois.go irr.go rrdp.go bgp.go telemetry.go transfers.go changes.go \
          rdap_test.go rex_test.go whois_test.go irr_test.go rrdp_test.go bgp_test.go \
          telemetry_test.go transfers_test.go changes_test.go; do
@@ -172,7 +172,7 @@ Expected:
 - [x] **Step 6: git mv filter 与 history 层文件**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 for f in cidr.go filter.go cidr_test.go filter_test.go; do
   git mv "$f" "internal/filter/$f"
 done
@@ -190,7 +190,7 @@ Expected:
 - [x] **Step 7: 验证文件移动完整性 — 确认根目录已无 .go 文件，子目录 package 正确**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 echo "根目录残留 .go:"; ls *.go 2>/dev/null || echo "(无，正确)"
 echo "各子包 package 声明:"
 for d in models transport stats query filter history; do
@@ -243,7 +243,7 @@ Expected:
    - `utils.go` 中的 `buildStatsURL`/`buildTransfersAllURL`/`buildTelemetryURL`/`buildIRRDBURL`/`buildThymeURL`/`buildRExURL` 等 URL 构造函数 → 首字母大写导出（`BuildStatsURL` 等），供 stats/query 子包调用
 
 2. 在调用文件中：
-   - 添加 import，如 `import "github.com/hitechcloud-vietnam/apnic-skills/internal/transport"`
+   - 添加 import，如 `import "github.com/hitechcloudvn/apnic-skills/internal/transport"`
    - 把 `doHTTPRequest(` 改为 `transport.DoHTTPRequest(`（若调用方是 Client 方法内，注意 receiver）
    - 把 `parseDelegatedFullFromString(` 改为 `stats.ParseDelegatedFullFromString(`
 
@@ -260,8 +260,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // 调用处改造（rdap.go:186 原为 c.doHTTPRequest(...)）：
@@ -284,8 +284,8 @@ package stats
 import (
 	"context"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchDelegatedEntries fetches the latest standard delegated stats from APNIC.
@@ -307,7 +307,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 // dialFunc is the signature for dialing a network connection.
@@ -344,8 +344,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchDelegatedEntries fetches the latest standard delegated stats from APNIC.
@@ -403,8 +403,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // RDAPLookupIP queries the RDAP service for an IP address.
@@ -440,7 +440,7 @@ package filter
 import (
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
 )
 
 // EntryFilter provides a chainable filter API for DelegatedEntry slices.
@@ -466,9 +466,9 @@ package history
 import (
 	"context"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/stats"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/stats"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchHistoricalDelegated fetches delegated stats for a specific date.
@@ -514,9 +514,9 @@ func (c *Client) RExBaseURL() string { return c.rexBaseURL }
 // 文件: doc.go
 // Package apnic provides a Go SDK for APNIC public data services.
 //
-// This is the root package of github.com/hitechcloud-vietnam/apnic-skills. The actual
+// This is the root package of github.com/hitechcloudvn/apnic-skills. The actual
 // implementation lives in subpackages under internal/; this package re-exports
-// the public API so that importers can keep using "github.com/hitechcloud-vietnam/apnic-skills"
+// the public API so that importers can keep using "github.com/hitechcloudvn/apnic-skills"
 // as the import path and apnic.Client / apnic.NewClient / etc. as before.
 package apnic
 ```
@@ -530,10 +530,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/filter"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/history"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/filter"
+	"github.com/hitechcloudvn/apnic-skills/internal/history"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // === 类型 re-export（type alias，零运行时开销） ===
@@ -615,7 +615,7 @@ func WithWhoisTimeout(timeout time.Duration) Option   { return transport.WithWho
 - [x] **Step 8: 验证全量编译 — go build 所有包 + go vet**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go build ./... && go vet ./...
 ```
 
@@ -626,14 +626,14 @@ Expected:
 - [x] **Step 9: 验证 cmd/apnic 编译 — CLI import 路径不变**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go build ./cmd/apnic
 ```
 
 Expected:
   - Exit code: 0
   - 无输出（编译成功）
-  - `cmd/apnic/*.go` 文件未做任何 import 修改（仍为 `apnic "github.com/hitechcloud-vietnam/apnic-skills"`）
+  - `cmd/apnic/*.go` 文件未做任何 import 修改（仍为 `apnic "github.com/hitechcloudvn/apnic-skills"`）
 
 - [x] **Step 10: 提交**
 
@@ -653,7 +653,7 @@ git add -A && git commit -m "refactor: split into internal subpackages + root re
 - [x] **Step 1: 修复 transport 子包测试 — 多数测试访问 Client 未导出字段/方法，已随文件移入 transport，同包可见**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 # test_helpers_test.go 已在 transport 子包，其内 helper 若被 stats/query 测试引用，
 # 需识别并迁移。先 grep 找出跨子包引用：
 grep -rn "test_helpers\|newTestClient\|setupTestServer" internal/stats/*_test.go internal/query/*_test.go internal/filter/*_test.go internal/history/*_test.go 2>/dev/null
@@ -670,7 +670,7 @@ package testutil
 import (
 	"net/http/httptest"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // NewTestClient builds a Client pointing at a test server.
@@ -700,7 +700,7 @@ func NewTestClient(ts *httptest.Server) *transport.Client {
 - [x] **Step 3: 修复 cli 子包测试 — cmd/apnic 内测试已用 apnic. 前缀，无需改（验证）**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go test ./cmd/apnic/... -count=1 2>&1 | tail -5
 ```
 
@@ -711,7 +711,7 @@ Expected:
 - [x] **Step 4: 验证全量测试 — 与 Task 1 基线对比**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go test ./... -count=1 2>&1 | tee /tmp/apnic-post.txt
 diff <(grep -E "^(ok|FAIL)" /tmp/apnic-baseline.txt | sort) <(grep -E "^(ok|FAIL)" /tmp/apnic-post.txt | sort) && echo "BASELINE MATCH"
 ```
@@ -740,7 +740,7 @@ git add -A && git commit -m "test: fix subpackage test wiring after restructure,
 - [x] **Step 1: 定位所有指向已移动 .go 文件的文档引用**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 # 文件名 → 新路径映射表
 cat > /tmp/filemap.txt <<'EOF'
 models.go:internal/models/models.go
@@ -777,7 +777,7 @@ grep -rlE "\b(models|client|downloader|stealth|cache|dns|errors|utils|verify|fet
 - [x] **Step 2: 用 sed 批量替换文档中的文件名引用为完整路径 — 逐文件执行**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 while IFS=: read -r name path; do
   # 仅替换裸文件名引用（前非 internal/ 的），避免重复替换
   grep -rlE "(^|[^/])\b${name}\b" website/docs README.md README.zh-CN.md 2>/dev/null | \
@@ -792,7 +792,7 @@ Expected:
 - [x] **Step 3: 验证文档无残留裸文件名引用**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 grep -rnE "\b(models|client|downloader|stealth|cache|dns|errors|utils|verify|fetcher|extended|assigned|ipv6_assigned|legacy|rdap|rex|whois|irr|rrdp|bgp|telemetry|transfers|changes|cidr|filter|history)\.go\b" website/docs README.md README.zh-CN.md 2>/dev/null | grep -v "internal/" || echo "ALL REPLACED"
 ```
 
@@ -818,7 +818,7 @@ git add -A && git commit -m "docs: update website/readme file references to new 
 - [x] **Step 1: 全量编译 + vet + 测试**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go build ./... && go vet ./... && go test ./... -count=1
 ```
 
@@ -830,7 +830,7 @@ Expected:
 - [x] **Step 2: 验证 CLI 二进制可构建且运行**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go build -o /tmp/apnic-restructured ./cmd/apnic && /tmp/apnic-restructured --help | head -5
 ```
 
@@ -841,7 +841,7 @@ Expected:
 - [x] **Step 3: 覆盖率基线对比 — 确认重组未改变覆盖率**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 go test ./... -coverprofile=/tmp/cover-new.out -count=1 2>/dev/null
 go tool cover -func=/tmp/cover-new.out | tail -1
 # 与原 coverage.out（gitignore 内的旧产物，若存在）对比总覆盖率百分比
@@ -854,7 +854,7 @@ Expected:
 - [x] **Step 4: 验证根目录整洁 — 仅剩 doc.go / reexport.go + 非代码资产**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 ls *.go
 ```
 
@@ -865,7 +865,7 @@ Expected:
 - [x] **Step 5: 清理临时基线文件 + 提交收尾**
 
 ```bash
-cd /home/cc11001100/github/hitechcloud-vietnam/apnic-skills
+cd /home/cc11001100/github/hitechcloudvn/apnic-skills
 git rm -f docs/superpowers/plans/.baseline-unexported-symbols.txt docs/superpowers/plans/.baseline-cli-symbols.txt 2>/dev/null || true
 git add -A && git commit -m "chore: finalize root .go restructure, remove temp baselines"
 ```

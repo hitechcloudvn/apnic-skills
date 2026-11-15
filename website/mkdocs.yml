@@ -1,10 +1,10 @@
 site_name: apnic-skills
 site_description: APNIC Go SDK - Comprehensive coverage of all APNIC public data services
-site_author: hitechcloud-vietnam
-site_url: https://hitechcloud-vietnam.github.io/apnic-skills/
+site_author: hitechcloudvn
+site_url: https://hitechcloudvn.github.io/apnic-skills/
 
-repo_name: hitechcloud-vietnam/apnic-skills
-repo_url: https://github.com/hitechcloud-vietnam/apnic-skills
+repo_name: hitechcloudvn/apnic-skills
+repo_url: https://github.com/hitechcloudvn/apnic-skills
 edit_uri: edit/main/website/docs/
 
 theme:
@@ -172,7 +172,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/hitechcloud-vietnam/apnic-skills
+      link: https://github.com/hitechcloudvn/apnic-skills
   analytics:
     feedback:
       title: Was this page helpful?

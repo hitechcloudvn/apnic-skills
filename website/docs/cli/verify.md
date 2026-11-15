@@ -2,7 +2,7 @@
 
 The `verify` command group verifies the integrity and authenticity of APNIC published data files. APNIC publishes MD5 checksums and PGP signatures (`.asc`) sidecar files for each stats file, all signed with a public key (`CURRENT_PUBLIC_KEY`). The CLI can fetch checksums, fetch signatures, fetch the signing public key, or perform an end-to-end integrity check.
 
-Source: [`cmd_verify.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_verify.go).
+Source: [`cmd_verify.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_verify.go).
 
 ## Verification Flow
 

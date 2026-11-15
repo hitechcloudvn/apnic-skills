@@ -6,8 +6,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/models"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/transport"
+	"github.com/hitechcloudvn/apnic-skills/internal/models"
+	"github.com/hitechcloudvn/apnic-skills/internal/transport"
 )
 
 // FetchLegacyEntries fetches the latest legacy stats from APNIC.

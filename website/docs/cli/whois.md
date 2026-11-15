@@ -2,7 +2,7 @@
 
 The `whois` command group queries the APNIC whois server (`whois.apnic.net:43`) and returns either parsed objects or raw text. A `reverse-dns` top-level command performs PTR lookups against the DNS.
 
-Source: [`cmd_whois.go`](https://github.com/hitechcloud-vietnam/apnic-skills/blob/main/cmd/apnic/cmd_whois.go).
+Source: [`cmd_whois.go`](https://github.com/hitechcloudvn/apnic-skills/blob/main/cmd/apnic/cmd_whois.go).
 
 ## Command Structure
 

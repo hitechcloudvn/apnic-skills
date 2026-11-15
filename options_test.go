@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/filter"
-	"github.com/hitechcloud-vietnam/apnic-skills/internal/history"
+	"github.com/hitechcloudvn/apnic-skills/internal/filter"
+	"github.com/hitechcloudvn/apnic-skills/internal/history"
 )
 
 // This file exercises the With* Option factories and the remaining free
